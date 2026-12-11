@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>本草膳方｜中醫體質藥膳推薦</title>
+<style>
+:root{--bg:#f4eadc;--card:#fffbf5;--tx:#41311f;--sub:#8c7863;--pri:#96704f;--pri2:#d9bd9c;--acc:#b0793c;--bad:#b5382c;--bdr:#e9dcc6;--soft:#f4e7d1;--warn:#fdebc8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1c1610;--card:#2a2118;--tx:#f1e6d4;--sub:#b3a088;--pri:#e0b077;--pri2:#9a6a38;--acc:#e8b36a;--bad:#ef8a7a;--bdr:#3d3125;--soft:#352a1e;--warn:#43321a}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;position:relative;padding-top:env(safe-area-inset-top,0px)}
+main{flex:1;overflow-y:auto;padding:0 16px 20px}
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;text-shadow:0 1px 4px rgba(70,45,25,.35);border-radius:0 0 28px 28px;margin:0 -16px 16px;padding:26px 22px 28px}
+.hero h1{font-size:24px;letter-spacing:2px}.hero p{opacity:.9;font-size:13px;margin-top:4px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.05);border:1px solid var(--bdr)}
+.card h3{font-size:16px;margin-bottom:8px}
+.sub{color:var(--sub);font-size:12.5px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:600;background:var(--pri);color:#fff;margin-top:10px;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--pri)}
+.step{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bdr);cursor:pointer}
+.step:last-child{border:0}.step i{font-style:normal;width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px}
+.step b{flex:1}.ok{color:var(--pri);font-size:12px;font-weight:700}
+nav{display:flex;border-top:1px solid var(--bdr);background:var(--card);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;color:var(--sub);font-size:11px;padding:4px;cursor:pointer}
+nav button span{display:block;font-size:20px}nav button.on{color:var(--pri);font-weight:700}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,var(--pri2),var(--pri));border-radius:8px;transition:.3s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--bdr);color:var(--tx);border-radius:14px;padding:13px 15px;margin-top:9px;font-size:15px;cursor:pointer}
+.opt:active,.opt.sel{border-color:var(--pri);background:var(--soft)}
+.qtext{font-size:18px;font-weight:600;margin:14px 0 6px;line-height:1.5}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:20px;margin:2px 3px 2px 0;background:var(--soft);color:var(--pri)}
+.tag.no{background:#fdeceb;color:var(--bad)}.tag.w{background:var(--warn);color:var(--acc)}
+@media(prefers-color-scheme:dark){.tag.no{background:#3b2220}}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px}.row span:first-child{width:52px}.row .bar{flex:1}.row em{width:38px;text-align:right;font-style:normal;color:var(--sub)}
+label.f{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bdr);gap:10px}
+label.f input[type=number]{width:96px;border:1px solid var(--bdr);background:var(--bg);color:var(--tx);border-radius:10px;padding:7px 9px;font-size:15px;text-align:right}
+label.f small{color:var(--sub);display:block;font-size:11px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bdr)}.chk input{margin-top:5px;accent-color:var(--pri);width:18px;height:18px}
+.rcp h4{font-size:17px}.rcp .ing{font-size:13px;color:var(--sub);margin:3px 0 8px}
+.sec{font-size:12.5px;font-weight:700;margin-top:8px;color:var(--sub)}
+.disc{font-size:11.5px;color:var(--sub);background:var(--warn);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+textarea{width:100%;border:1px solid var(--bdr);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px;font:inherit;margin-top:6px}
+#splash{position:absolute;inset:0;z-index:50;background:radial-gradient(circle at 85% 8%,rgba(255,250,240,.55),transparent 45%),linear-gradient(170deg,#9a7556 0%,#c9a785 45%,#ead8c0 80%,#f6ecdd 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 28px calc(30px + env(safe-area-inset-bottom,0px));transition:opacity .5s,transform .5s}
+#splash.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.logo{width:116px;height:116px;border-radius:34px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:62px;animation:fl 3s ease-in-out infinite;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+@keyframes fl{50%{transform:translateY(-10px)}}
+#splash h1{font-size:34px;letter-spacing:6px;margin:26px 0 6px}
+#splash .en{font-size:12px;letter-spacing:3px;opacity:.75}
+#splash .tl{margin:16px 0 22px;font-size:15px;opacity:.95;line-height:1.8}
+.chips span{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:5px 13px;margin:4px;font-size:13px}
+#splash .go{margin-top:32px;width:100%;max-width:300px;border:0;border-radius:30px;padding:15px;font-size:18px;font-weight:700;color:#fff;background:#7a5a40;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+#splash .fn{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:11px;opacity:.85;color:#5a4230;padding:0 24px}
+@media(prefers-reduced-motion:reduce){.logo{animation:none}}
+</style></head><body>
+<div id="app"><div id="splash"><div class="logo">🌿</div><h1>本草膳方</h1><div class="en">TCM CONSTITUTION &amp; HERBAL DIET</div><p class="tl">辨體質．看體檢．避藥衝<br>為您量身推薦安心藥膳</p><div class="chips"><span>📋 九種體質</span><span>🩺 體檢整合</span><span>💊 用藥安全</span></div><button class="go" onclick="enter()">開始評估</button><div class="fn">本App僅供衛教參考，不能取代醫師診斷與治療</div></div><main id="v"></main>
+<nav id="nav"></nav></div>
+<script>
+var TYPES={ph:"平和質",qi:"氣虛質",yang:"陽虛質",yin:"陰虛質",tan:"痰濕質",shi:"濕熱質",yu:"血瘀質",qy:"氣鬱質",te:"特稟質"};
+var DESC={ph:"體態適中、精力充沛，宜均衡飲食、順時養生。",qi:"容易疲倦、氣短、易感冒，宜益氣健脾。",yang:"怕冷、手腳冰涼、喜熱飲，宜溫陽補益。",yin:"口乾咽燥、手足心熱、易便秘，宜滋陰潤燥。",tan:"體型偏胖、腹部肥滿、痰多黏膩，宜健脾祛濕化痰。",shi:"面油口苦、身重困倦、易長痘，宜清熱利濕。",yu:"膚色晦暗、易有瘀斑、固定刺痛，宜活血化瘀。",qy:"情緒低落、易焦慮、胸脅脹悶，宜疏肝理氣。",te:"易過敏、易打噴嚏、皮膚易起疹，宜益氣固表、避開過敏原。"};
+/* 題目依據王琦九種體質分類架構（中華中醫藥學會《中醫體質分類與判定》ZYYXH/T157-2009）改編精簡為20題 */
+var Q=[["qi","您容易疲乏、沒有力氣嗎？"],["qi","您說話聲音低弱、容易氣短（喘不過氣）嗎？"],["qi","您容易感冒或動一下就出汗嗎？"],
+["yang","您比一般人怕冷、衣服比別人穿得多嗎？"],["yang","您的手腳常常冰涼嗎？"],["yang","您吃（喝）涼的食物會不舒服、容易拉肚子嗎？"],
+["yin","您常感到口乾、咽喉乾燥嗎？"],["yin","您手腳心容易發熱，或大便乾燥、容易便秘嗎？"],
+["tan","您感到胸悶或腹部肥滿鬆軟嗎？"],["tan","您容易痰多、或覺得身體沉重不爽嗎？"],
+["shi","您的面部或鼻部是否常有油膩感、容易長痘痘？"],["shi","您口苦或口中有異味，大便黏滯不爽嗎？"],
+["yu","您的皮膚容易出現瘀青，或兩頰有紅絲、膚色晦暗嗎？"],["yu","您身上某處常有固定位置的刺痛感嗎？"],
+["qy","您感到悶悶不樂、情緒低落嗎？"],["qy","您容易精神緊張、焦慮不安、或多愁善感嗎？"],
+["te","您沒有感冒也會打噴嚏、鼻塞、流鼻水嗎？"],["te","您的皮膚容易因過敏出現紅疹、蕁麻疹或抓痕嗎？"],
+["ph","您精力充沛、不容易感到疲勞嗎？","r"],["ph","您對自然環境和社會環境的變化適應能力強嗎？","r"]];
+var OPT=["沒有（根本不）","很少","有時","經常","總是（非常）"];
+var MEDS=[["anti","抗凝血／抗血小板藥（華法林、阿斯匹靈、保栓通等）"],["bp","降血壓藥"],["glu","降血糖藥／胰島素"],["imm","免疫抑制劑／類固醇"],["diu","利尿劑"],["nsaid","消炎止痛藥（NSAIDs，如布洛芬、萘普生、雙氯芬酸）"],["apap","乙醯胺酚（普拿疼類止痛退燒藥）"],["opi","麻醉性止痛藥（曲馬多、嗎啡等）"]];
+var MEDN={anti:"抗凝血／抗血小板藥",bp:"降血壓藥",glu:"降血糖藥",imm:"免疫抑制劑／類固醇",diu:"利尿劑",preg:"懷孕／備孕",nsaid:"消炎止痛藥(NSAIDs)",apap:"乙醯胺酚類止痛退燒藥",opi:"麻醉性止痛藥"};
+/* fit 適合、avoid 不適合；dm 藥物衝突標籤；hl 體檢警示標籤 */
+var OFF={"大棗":[1],"生薑":[1],"龍眼肉":[1],"枸杞子":[1],"銀耳":[1],"百合":[1],"蓮子":[1],"山藥":[1],"薏苡仁":[1],"荷葉":[1],"陳皮":[1],"山楂":[1],"佛手柑":[1],"薄荷":[1],"菊花":[1],"桑葉":[1],"羅漢果":[1],"烏梅":[1],"紫蘇葉":[1],
+"黃耆":[2,"4.5公克","過敏體質者慎用"],"黨參":[2,"4.5公克"],"白朮":[2,"3公克"],"茯苓":[2,"4.5公克"],"當歸":[2,"2.5公克","血液疾病病人及孕婦慎用"],"玉竹":[2,"3公克"],"麥門冬":[2,"3公克"],"丹參":[2,"2.5公克","出血疾病病人及孕婦慎用，避免同時服用阿斯匹靈和其他抗凝血藥物"],"赤小豆":[2,"5公克"],"決明子":[2,"4.5公克","須經炒製後才能作為食品原料"],"甘草":[2,"1公克","肝腎功能不全病人及孕婦慎用"],"土茯苓":[2,"7.5公克"]};
+var R=[
+{n:"黃耆黨參燉雞湯",e:"黃耆、黨參、紅棗、雞肉、薑片",h:["黃耆","黨參","大棗","生薑"],fit:["qi"],avoid:["shi","yin","te"],dm:["imm","bp"],hl:["bp"],note:"燉煮40分鐘；感冒發燒、口乾舌燥時暫停；服免疫抑制劑或降壓藥者先問醫師。"},
+{n:"當歸生薑羊肉湯",e:"當歸、生薑、羊肉、枸杞",h:["當歸","生薑","枸杞子"],fit:["yang","qi"],avoid:["yin","shi","tan"],dm:["anti","preg","nsaid"],hl:["lip","ua","bp"],note:"性溫熱，夏季減量；經期量多、上火、咽痛時不宜；高尿酸或高血脂者慎食羊肉與湯底。"},
+{n:"桂圓紅棗枸杞茶",e:"桂圓肉、紅棗、枸杞",h:["龍眼肉","大棗","枸杞子"],fit:["qi","yang"],avoid:["tan","shi","qy"],dm:["glu"],hl:["glu","bmi"],note:"每日一小杯即可，勿過甜；糖尿病或血糖偏高者不建議；容易上火者減量。"},
+{n:"銀耳百合蓮子湯",e:"銀耳、百合、蓮子、枸杞",h:["銀耳","百合","蓮子","枸杞子"],fit:["yin","ph"],avoid:["yang","tan"],dm:[],hl:["glu"],note:"性偏涼潤，腹瀉、怕冷者少吃；糖量宜減，血糖高者以無糖方式烹調。"},
+{n:"山藥薏仁健脾粥",e:"山藥、薏仁、茯苓、白米",h:["山藥","薏苡仁","茯苓"],fit:["tan","qi","shi"],avoid:["yin"],dm:["preg"],hl:[],note:"薏仁先泡4小時；孕婦不宜多食薏仁；大便乾結、口乾明顯者減量。"},
+{n:"冬瓜荷葉薏仁茶",e:"冬瓜、荷葉、薏仁、陳皮",h:["荷葉","薏苡仁","陳皮"],fit:["shi","tan"],avoid:["yang","qi"],dm:["diu","bp","nsaid"],hl:["kid"],note:"利水偏涼，不宜長期大量飲用；已服利尿劑或降壓藥者，可能疊加降壓、脫水作用。"},
+{n:"丹參山楂活血飲",e:"丹參、山楂、陳皮、少量紅糖",h:["丹參","山楂","陳皮"],fit:["yu","tan"],avoid:["qi","te"],dm:["anti","preg","nsaid"],hl:[],note:"經期量多、手術前後、出血傾向者不宜；與抗凝血藥併用有出血風險。"},
+{n:"佛手薄荷疏肝茶",e:"佛手柑、薄荷、陳皮",h:["佛手柑","薄荷","陳皮"],fit:["qy","tan"],avoid:["yin"],dm:[],hl:[],note:"沖泡10分鐘，午後飲用；口乾舌燥、陰虛者減量；孕期、哺乳期請先問醫師。"},
+{n:"玉竹麥冬老鴨湯",e:"玉竹、麥門冬、老鴨、薑片",h:["玉竹","麥門冬","生薑"],fit:["yin"],avoid:["yang","tan","shi"],dm:[],hl:["lip"],note:"滋陰潤燥，鴨肉先汆燙、撇去浮油；脾胃虛寒、腹脹便溏者不宜；高血脂者去皮少油。"},
+{n:"山藥紅棗固表粥",e:"山藥、紅棗、枸杞、白米",h:["山藥","大棗","枸杞子"],fit:["te","qi","ph"],avoid:["shi"],dm:[],hl:["glu"],note:"食物過敏者先排除個人過敏原；過敏急性發作先就醫；血糖偏高者少放紅棗。"},
+{n:"綠豆薏仁清熱湯",e:"綠豆、薏仁、土茯苓、冬瓜",h:["薏苡仁","土茯苓"],fit:["shi","tan"],avoid:["yang","qi"],dm:["preg"],hl:["kid"],note:"性寒涼，經期、腹瀉、手腳冰冷者避免；腎功能不佳者留意水分與鉀。"},
+{n:"枸杞菊花明目茶",e:"枸杞、杭菊、炒決明子少量",h:["枸杞子","菊花","決明子"],fit:["ph","yin","yu"],avoid:["yang"],dm:["anti"],hl:[],note:"日常保養茶；決明子偏寒且須炒製，腹瀉者去除；正服抗凝血藥者請先諮詢。"},
+{n:"紅棗生薑暖身茶",e:"紅棗、生薑片、黑糖少許",h:["大棗","生薑"],fit:["yang","qi"],avoid:["yin","shi"],dm:[],hl:["glu","bmi"],note:"天冷或經期前飲用；黑糖宜少；上火、喉嚨痛、失眠時減量。"},
+{n:"黑芝麻核桃糊",e:"黑芝麻、核桃、糯米、少量蔗糖",h:[],fit:["yin","qi"],avoid:["tan","shi","te"],dm:[],hl:["lip","bmi","glu"],note:"熱量偏高，每次一小碗即可；堅果過敏者避免；腹瀉、痰多者不宜。"},
+{n:"陳皮山楂消脂茶",e:"山楂、陳皮、荷葉",h:["山楂","陳皮","荷葉"],fit:["tan","yu"],avoid:["qi"],dm:["anti","nsaid","preg"],hl:[],note:"飯後飲用；胃酸過多、胃潰瘍者避免空腹喝；服抗凝血藥、止痛藥者避免。"},
+{n:"蓮子百合安神湯",e:"蓮子、百合、紅棗、枸杞",h:["蓮子","百合","大棗","枸杞子"],fit:["qi","yin","qy"],avoid:["tan","shi"],dm:[],hl:["glu"],note:"晚餐前飲用有助放鬆；蓮子去心減少苦味；便秘或腹脹者減量。"},
+{n:"薏仁赤小豆粥",e:"薏仁、赤小豆、白米",h:["薏苡仁","赤小豆"],fit:["tan","shi"],avoid:["yin"],dm:["preg"],hl:["kid"],note:"豆類先泡水再煮軟；孕婦不宜；豆類含鉀，腎功能不佳者宜限量。"},
+{n:"黑豆紅棗補腎湯",e:"黑豆、紅棗、生薑",h:["大棗","生薑"],fit:["yang","yin","qi"],avoid:["shi"],dm:[],hl:["ua","kid"],note:"黑豆要煮熟；痛風、高尿酸者限量；腎功能不佳者宜問醫師。"},
+{n:"桑葉菊花清熱茶",e:"桑葉、杭菊、羅漢果少量",h:["桑葉","菊花","羅漢果"],fit:["shi","yin"],avoid:["yang","qi"],dm:["glu"],hl:[],note:"性偏涼，燥熱、長痘時飲用；桑葉可能協助降血糖，服降血糖藥者要監測。"},
+{n:"陳皮紫蘇理氣茶",e:"陳皮、紫蘇葉、生薑",h:["陳皮","紫蘇葉","生薑"],fit:["qy","tan"],avoid:["yin"],dm:[],hl:[],note:"飯後飲用助消化；口乾舌燥者減量；孕期請先問醫師。"},
+{n:"山藥枸杞燉排骨",e:"山藥、枸杞、紅棗、排骨、薑片",h:["山藥","枸杞子","大棗","生薑"],fit:["qi","ph","yin"],avoid:["shi"],dm:[],hl:["lip","ua"],note:"排骨先汆燙、撇去浮油；高血脂、高尿酸者少喝湯、多吃料。"},
+{n:"烏梅酸梅生津飲",e:"烏梅、山楂、甘草少量、少量冰糖",h:["烏梅","山楂","甘草"],fit:["yin","shi"],avoid:["yang","qy"],dm:["bp","diu","preg"],hl:["glu","bp"],note:"夏季生津止渴；甘草可能升血壓、降血鉀，高血壓或服利尿劑者避免；糖量宜少。"},
+{n:"黃耆紅棗茶",e:"黃耆、紅棗、枸杞",h:["黃耆","大棗","枸杞子"],fit:["qi"],avoid:["shi","yin","te"],dm:["imm","bp"],hl:["bp"],note:"早上飲用為佳；感冒發燒、口乾舌燥時暫停；服免疫抑制劑或降壓藥者請先問醫師。"},
+{n:"紅棗黃耆白朮粥",e:"黃耆、白朮、紅棗、白米",h:["黃耆","白朮","大棗"],fit:["qi"],avoid:["shi","yin","te"],dm:["imm","bp"],hl:["glu"],note:"益氣健脾的家常粥；免疫抑制劑使用者勿自行服用；血糖偏高者少放紅棗。"}];
+R.forEach(function(r){var L=r.h.length?r.h.map(function(n){var o=OFF[n];if(!o)return "• "+n+"：⚠ 不在官方名單";return "• "+n+"："+(o[0]==1?"第1類（具傳統食用文化）":"第2類，每人日食用限量 "+o[1]+(o[2]?"；官方標示『"+o[2]+"』":""))}).join("<br>"):"• 本方食材皆為一般食品，不含須管理的中藥材";r.note="<b>官方藥材分類</b><br>"+L+"<br><b>其他注意</b><br>"+r.note});
+var S={step:0,ans:[],h:{},meds:[],note:"",tab:0,qi:0};
+var $=function(i){return document.getElementById(i)};
+var TABS=[["🏠","首頁"],["📋","體質"],["🩺","體檢"],["💊","用藥"],["🍲","藥膳"]];
+function nav(){$("nav").innerHTML=TABS.map(function(t,i){return '<button class="'+(S.tab==i?"on":"")+'" onclick="go('+i+')"><span>'+t[0]+'</span>'+t[1]+'</button>'}).join("")}
+function go(i){S.tab=i;nav();[home,quiz,health,meds,rec][i]();$("v").scrollTop=0}
+function scores(){var o={},c={};Q.forEach(function(q,i){var t=q[0],a=S.ans[i];if(a==null)return;var v=q[2]?5-a:a+1;o[t]=(o[t]||0)+v;c[t]=(c[t]||0)+1});
+var r={};for(var t in c)r[t]=Math.round((o[t]-c[t])/(4*c[t])*100);return r}
+function main(){var s=scores(),a=Object.keys(s).filter(function(t){return t!="ph"&&s[t]>=30}).sort(function(x,y){return s[y]-s[x]}).slice(0,2);return a.length?a:["ph"]}
+function flags(){var h=S.h,f={};var v=function(k){return parseFloat(h[k])};
+if(v("w")&&v("ht")){var b=v("w")/Math.pow(v("ht")/100,2);h.bmi=b.toFixed(1);if(b>=24)f.bmi=["BMI "+h.bmi+" 超過24（過重）"]}
+if(v("sbp")>=140||v("dbp")>=90)f.bp=["血壓偏高（≥140/90）"];
+if(v("fbg")>=100)f.glu=["空腹血糖偏高（≥100）"];
+if(v("tc")>=200||v("tg")>=150)f.lip=["血脂偏高（膽固醇≥200或三酸甘油酯≥150）"];
+if(v("ua")>7)f.ua=["尿酸偏高（>7.0）"];
+if(v("cr")>1.3)f.kid=["肌酸酐偏高（>1.3）"];return f}
+function head(t,s){return '<div class="hero"><h1>'+t+'</h1><p>'+s+'</p></div>'}
+function home(){var d=S.ans.length==Q.length,hd=Object.keys(S.h).length>0;
+$("v").innerHTML=head("🌿 本草膳方","中醫體質 × 體檢數據 × 用藥安全，個人化藥膳推薦")+
+'<div class="card"><h3>四步驟完成評估</h3>'+
+[["📋","1. 中醫體質問卷（20題）",d,1],["🩺","2. 匯入體檢資料",hd,2],["💊","3. 填寫目前用藥",S.meds.length>0||S.note,3],["🍲","4. 查看藥膳推薦",d,4]].map(function(x){return '<div class="step" onclick="go('+x[3]+')"><i>'+x[0]+'</i><b>'+x[1]+'</b>'+(x[2]?'<span class="ok">✓ 已完成</span>':'<span class="sub">›</span>')+'</div>'}).join("")+'</div>'+
+'<div class="card"><h3>📚 資料來源</h3><p class="sub">• 中華中醫藥學會《中醫體質分類與判定》標準（ZYYXH/T 157-2009），王琦教授九種體質分類<br>• 體檢異常提醒：BMI、血壓、血糖、血脂等門檻參考國民健康署等常見成人判定值並簡化，不作診斷<br>• 藥膳藥材：依衛福部《得供食品原料使用之中藥材品項及其產品屬性認定基準》（草案，115年4月13日預告）附表1，核對各藥材屬第1類或第2類與每人日食用限量；官方名單不含功效與體質適用，體質搭配為一般性整理，未逐方經中醫師審核<br>• 藥物禁忌、交互作用：一般性整理，非官方仿單</p></div>'+
+'<div class="disc">⚠️ 本App為衛教與資訊參考，非診斷或治療。問卷題目為依官方九種體質架構改編的精簡版，非官方完整60題量表；有疾病、懷孕或長期用藥者，食用前請諮詢中醫師、醫師或藥師。</div>'}
+function quiz(){var i=S.qi;if(S.ans.length>=Q.length&&i>=Q.length)return result();
+var q=Q[i];$("v").innerHTML=head("體質問卷","第 "+(i+1)+" / "+Q.length+" 題")+
+'<div class="bar"><div style="width:'+(i/Q.length*100)+'%"></div></div><div class="qtext">'+q[1]+'</div><div class="sub">過去一年的感受，請選最符合的一項</div>'+
+OPT.map(function(o,k){return '<button class="opt'+(S.ans[i]===k?" sel":"")+'" onclick="pick('+k+')">'+o+'</button>'}).join("")+
+(i>0?'<button class="btn ghost" onclick="S.qi--;quiz()">← 上一題</button>':"")+
+'<p class="sub" style="margin-top:14px">來源：中華中醫藥學會《中醫體質分類與判定》（九種體質量表，改編）</p>'}
+function pick(k){S.ans[S.qi]=k;S.qi++;if(S.qi>=Q.length)result();else quiz()}
+function result(){var s=scores(),m=main();
+$("v").innerHTML=head("您的體質結果",m.map(function(t){return TYPES[t]}).join(" ＋ "))+
+'<div class="card"><h3>體質特徵</h3>'+m.map(function(t){return '<p style="margin-bottom:6px"><b>'+TYPES[t]+'</b>：'+DESC[t]+'</p>'}).join("")+'</div>'+
+'<div class="card"><h3>九種體質分數</h3>'+Object.keys(s).sort(function(a,b){return s[b]-s[a]}).map(function(t){return '<div class="row"><span>'+TYPES[t]+'</span><div class="bar"><div style="width:'+s[t]+'%"></div></div><em>'+s[t]+'</em></div>'}).join("")+
+'<p class="sub" style="margin-top:8px">轉化分＝(原始分−題數)÷(題數×4)×100；偏頗體質≥40分為「是」，30–39分為「傾向」（依官方判定法簡化）。</p></div>'+
+'<button class="btn" onclick="go(2)">下一步：匯入體檢資料</button><button class="btn ghost" onclick="S.qi=0;S.ans=[];quiz()">重新作答</button>'}
+var HF=[["ht","身高","cm"],["w","體重","kg"],["sbp","收縮壓","mmHg"],["dbp","舒張壓","mmHg"],["fbg","空腹血糖","mg/dL"],["tc","總膽固醇","mg/dL"],["tg","三酸甘油酯","mg/dL"],["ua","尿酸","mg/dL"],["cr","肌酸酐","mg/dL"]];
+function health(){$("v").innerHTML=head("體檢資料","手動輸入或匯入檔案，皆只留在您的手機瀏覽器")+
+'<div class="card"><h3>匯入檔案</h3><p class="sub">支援 .json 或 .csv（例：sbp,128 或 {"sbp":128}），欄位代碼：'+HF.map(function(f){return f[0]}).join("、")+'</p><input type="file" accept=".json,.csv,.txt" onchange="imp(this)" style="margin-top:8px;width:100%"></div>'+
+'<div class="card"><h3>手動輸入</h3>'+HF.map(function(f){return '<label class="f"><div>'+f[1]+'<small>'+f[2]+'</small></div><input type="number" inputmode="decimal" id="h_'+f[0]+'" value="'+(S.h[f[0]]||"")+'" oninput="S.h.'+f[0]+'=this.value;fl()"></label>'}).join("")+'<div id="fl" style="margin-top:10px"></div></div>'+
+'<button class="btn" onclick="go(3)">下一步：填寫用藥</button>';fl()}
+function fl(){var f=flags(),e=$("fl");if(!e)return;var k=Object.keys(f);e.innerHTML=k.length?k.map(function(x){return '<span class="tag w">⚠ '+f[x][0]+'</span>'}).join(""):'<span class="sub">尚無異常指標（或資料未填完整）</span>'}
+function imp(el){var r=new FileReader();r.onload=function(){var t=r.result,o={};try{o=JSON.parse(t)}catch(e){t.split(/\r?\n/).forEach(function(l){var p=l.split(/[,\t]/);if(p.length>=2&&isNaN(p[0]))o[p[0].trim()]=p[1].trim()})}
+HF.forEach(function(f){if(o[f[0]]!=null)S.h[f[0]]=o[f[0]]});health()};if(el.files[0])r.readAsText(el.files[0])}
+function meds(){$("v").innerHTML=head("目前用藥","勾選後，系統會自動避開可能衝突的藥膳")+photoCard()+drugCard()+
+'<div class="card">'+MEDS.concat([["preg","懷孕／備孕中"]]).map(function(m){return '<label class="chk"><input type="checkbox" '+(S.meds.indexOf(m[0])>-1?"checked":"")+' onchange="tm(\''+m[0]+'\',this.checked)"><span>'+m[1]+'</span></label>'}).join("")+
+'<p class="sub" style="margin-top:10px">其他藥物（請填寫，供您就診時參考）</p><textarea rows="2" oninput="S.note=this.value">'+S.note+'</textarea></div>'+
+'<div class="disc">本系統僅涵蓋常見中藥與西藥交互作用類別；未列出的藥物，請務必詢問藥師。</div><button class="btn" onclick="go(4)">查看藥膳推薦</button>'}
+function tm(k,c){var i=S.meds.indexOf(k);if(c&&i<0)S.meds.push(k);if(!c&&i>-1)S.meds.splice(i,1)}
+function rec(){if(S.ans.length<Q.length){$("v").innerHTML=head("藥膳推薦","需先完成體質問卷")+'<button class="btn" onclick="go(1)">前往體質問卷</button>';return}
+var m=main(),f=flags(),ok=[],hold=[],bad=[];
+R.forEach(function(r){var hit=r.fit.filter(function(t){return m.indexOf(t)>-1});if(!hit.length)return;
+var ab=r.avoid.filter(function(t){return m.indexOf(t)>-1}),dm=r.dm.filter(function(d){return allMeds().indexOf(d)>-1});
+if(dm.length)bad.push([r,"與「"+dm.map(function(d){return MEDN[d]}).join("、")+"」可能衝突，已為您規避"]);
+else if(ab.length)hold.push([r,"不適合您的"+TYPES[ab[0]]]);else ok.push(r)});
+function card(r){var w=r.hl.filter(function(k){return f[k]});
+return '<div class="card rcp"><h4>🍲 '+r.n+'</h4><div class="ing">'+r.e+'</div><div class="sec">✅ 適合體質</div>'+r.fit.map(function(t){return '<span class="tag">'+TYPES[t]+'</span>'}).join("")+
+'<div class="sec">🚫 不適合體質</div>'+r.avoid.map(function(t){return '<span class="tag no">'+TYPES[t]+'</span>'}).join("")+
+(w.length?'<div class="sec">⚠ 依您的體檢注意</div>'+w.map(function(k){return '<span class="tag w">'+f[k][0]+'，宜減量或少食</span>'}).join(""):"")+
+'<div class="sec">📝 食用注意事項</div><p class="sub" style="font-size:13px">'+r.note+'</p></div>'}
+$("v").innerHTML=head("藥膳推薦","依「"+m.map(function(t){return TYPES[t]}).join("＋")+"」＋體檢＋用藥篩選")+
+(Object.keys(f).length?'<div class="card"><h3>體檢提醒</h3>'+Object.keys(f).map(function(k){return '<span class="tag w">⚠ '+f[k][0]+'</span>'}).join("")+'</div>':"")+
+(ok.length?ok.map(card).join(""):'<div class="card sub">目前沒有符合且安全的藥膳，建議諮詢中醫師。</div>')+
+(bad.length?'<div class="card" style="border-color:var(--bad)"><h3>🛡 已依用藥規避（'+bad.length+'）</h3>'+bad.map(function(b){return '<p style="margin:6px 0"><b>'+b[0].n+'</b><br><span class="sub">'+b[1]+'</span></p>'}).join("")+'</div>':"")+
+(hold.length?'<div class="card"><h3>不建議（體質不合）</h3>'+hold.map(function(b){return '<p style="margin:6px 0"><b>'+b[0].n+'</b><br><span class="sub">'+b[1]+'</span></p>'}).join("")+'</div>':"")+
+'<div class="disc">藥膳不能取代藥物或治療。出現不適請停用並就醫；服藥者、孕婦、兒童與慢性病患者，請先諮詢中醫師或藥師。</div>'}
+var DB=[];S.drugs=[];
+var KW={anti:["warfarin","aspirin","acetylsalicylic","clopidogrel","ticagrelor","prasugrel","rivaroxaban","apixaban","dabigatran","edoxaban","heparin","cilostazol","dipyridamole","ticlopidine"],
+bp:["amlodipine","nifedipine","felodipine","lercanidipine","losartan","valsartan","candesartan","irbesartan","telmisartan","olmesartan","enalapril","lisinopril","ramipril","captopril","perindopril","bisoprolol","atenolol","metoprolol","carvedilol","propranolol","nebivolol","diltiazem","verapamil","hydralazine","doxazosin","methyldopa","clonidine"],
+glu:["metformin","glimepiride","gliclazide","glibenclamide","glipizide","sitagliptin","vildagliptin","linagliptin","saxagliptin","empagliflozin","dapagliflozin","canagliflozin","pioglitazone","acarbose","insulin","liraglutide","semaglutide","dulaglutide"],
+imm:["tacrolimus","cyclosporin","ciclosporin","mycophenolate","azathioprine","methotrexate","prednisolone","prednisone","dexamethasone","methylprednisolone","hydrocortisone","sirolimus","everolimus","tofacitinib"],
+diu:["furosemide","hydrochlorothiazide","indapamide","spironolactone","torsemide","chlorthalidone","amiloride","bumetanide"]};
+function cats(t){t=t.toLowerCase();var o=[];for(var k in KW)if(KW[k].some(function(w){return t.indexOf(w)>-1}))o.push(k);return o}
+function allMeds(){var o=S.meds.slice();S.drugs.forEach(function(d){d.c.forEach(function(c){if(o.indexOf(c)<0)o.push(c)})});return o}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function csv(t){var rows=[],r=[],f="",q=false;t=t.replace(/^\uFEFF/,"");for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){r.push(f);f=""}else if(c=="\n"){r.push(f);rows.push(r);r=[];f=""}else if(c!="\r")f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+function drugCard(){return '<div class="card"><h3>🔎 衛福部食藥署藥品查詢</h3><p class="sub">資料來源：食藥署「未註銷藥品許可證資料集」（政府資料開放平臺 data.gov.tw／data.fda.gov.tw，政府資料開放授權條款第1版）。請先到 data.gov.tw 搜尋「未註銷藥品許可證資料集」，下載 CSV（若是壓縮檔請先解壓縮），再按下方匯入；資料只在您手機本機處理，不會上傳。</p><input type="file" accept=".csv,.json,.txt" onchange="impDB(this)" style="margin-top:8px;width:100%"><div id="dbs" class="sub" style="margin-top:6px">'+(DB.length?'已載入 '+DB.length+' 筆藥品資料':'未匯入完整資料集，目前使用內建常見藥品清單（可直接搜尋）')+'</div><input id="dq" placeholder="輸入藥品中文名、英文名或成分" oninput="dsearch()" style="width:100%;margin-top:8px;border:1px solid var(--bdr);background:var(--bg);color:var(--tx);border-radius:10px;padding:10px;font-size:15px"><div id="dr"></div><div class="sec">我的用藥清單</div><div id="dl">'+dlist()+'</div></div>'}
+function impDB(el){var f=el.files[0];if(!f)return;$("dbs").textContent="讀取中…";var r=new FileReader();r.onload=function(){var t=r.result,L=[];try{var rows;if(/\.json$/i.test(f.name)||t.charAt(0)=="["||t.charAt(0)=="{"){var j=JSON.parse(t);rows=Array.isArray(j)?j:(j.data||j.records||[]);rows.forEach(function(o){L.push([o["中文品名"]||"",o["英文品名"]||"",o["主成分略述"]||""])})}else{var c=csv(t),h=c[0]||[],a=h.indexOf("中文品名"),b=h.indexOf("英文品名"),d=h.indexOf("主成分略述");if(a<0){$("dbs").textContent="找不到「中文品名」欄位，請確認是藥品許可證資料集";return}for(var i=1;i<c.length;i++)L.push([c[i][a]||"",c[i][b]||"",c[i][d]||""])}}catch(e){$("dbs").textContent="檔案格式無法解析";return}
+DB=L.filter(function(x){return x[0]||x[1]}).map(function(x){return {n:x[0],e:x[1],i:x[2],s:(x[0]+" "+x[1]+" "+x[2]).toLowerCase()}});$("dbs").textContent="已載入 "+DB.length+" 筆藥品資料"};r.readAsText(f)}
+function dsearch(){var q=$("dq").value.trim().toLowerCase(),o=$("dr");if(!q){o.innerHTML="";return}if(!DB.length){o.innerHTML='<p class="sub">請先匯入藥品資料集</p>';return}var m=[];for(var i=0;i<DB.length&&m.length<8;i++)if(DB[i].s.indexOf(q)>-1)m.push(i);o.innerHTML=m.length?m.map(function(i){var d=DB[i];return '<button class="opt" style="font-size:13.5px" onclick="addDrug('+i+')"><b>'+esc(d.n||d.e)+'</b><br><span class="sub">'+esc(d.e)+'｜'+esc(d.i).slice(0,60)+'</span></button>'}).join(""):'<p class="sub">查無資料</p>'}
+function addDrug(i){var d=DB[i];S.drugs.push({n:d.n||d.e,i:d.i,c:cats(d.e+" "+d.i)});$("dl").innerHTML=dlist();$("dr").innerHTML="";$("dq").value=""}
+function delDrug(i){S.drugs.splice(i,1);$("dl").innerHTML=dlist()}
+function dlist(){return S.drugs.length?S.drugs.map(function(d,i){return '<div style="padding:8px 0;border-bottom:1px solid var(--bdr)"><b>'+esc(d.n)+'</b> <a onclick="delDrug('+i+')" style="float:right;color:var(--bad)">移除</a><br>'+(d.c.length?d.c.map(function(c){return '<span class="tag w">歸類：'+MEDN[c]+'</span>'}).join(""):'<span class="tag">未歸入已知交互作用類別，請諮詢藥師</span>')+'</div>'}).join(""):'<p class="sub">尚未加入</p>'}
+go(0);
+var BI=("華法林（可邁丁）|Warfarin Coumadin|anti;阿斯匹靈（伯基）|Aspirin Acetylsalicylic acid Bokey|anti;氯吡格雷（保栓通）|Clopidogrel Plavix|anti;替卡格雷|Ticagrelor|anti;普拉格雷|Prasugrel|anti;利伐沙班（拜瑞妥）|Rivaroxaban Xarelto|anti;阿哌沙班（艾必克凝）|Apixaban Eliquis|anti;達比加群（普栓達）|Dabigatran Pradaxa|anti;依度沙班|Edoxaban|anti;西洛他唑|Cilostazol|anti;雙嘧達莫|Dipyridamole|anti;"+
+"氨氯地平（安羅地平、脈優）|Amlodipine Norvasc|bp;硝苯地平|Nifedipine|bp;非洛地平|Felodipine|bp;樂卡地平|Lercanidipine|bp;洛沙坦（氯沙坦）|Losartan Cozaar|bp;纈沙坦（得安穩）|Valsartan Diovan|bp;坎地沙坦|Candesartan|bp;厄貝沙坦|Irbesartan|bp;替米沙坦（美卡素）|Telmisartan Micardis|bp;奧美沙坦|Olmesartan|bp;依那普利|Enalapril|bp;賴諾普利|Lisinopril|bp;雷米普利|Ramipril|bp;卡托普利|Captopril|bp;培哚普利|Perindopril|bp;比索洛爾（康肯）|Bisoprolol Concor|bp;阿替洛爾（天諾敏）|Atenolol Tenormin|bp;美托洛爾|Metoprolol|bp;卡維地洛|Carvedilol|bp;普萘洛爾|Propranolol|bp;奈必洛爾|Nebivolol|bp;地爾硫卓|Diltiazem|bp;維拉帕米|Verapamil|bp;肼屈嗪|Hydralazine|bp;多沙唑嗪|Doxazosin|bp;甲基多巴|Methyldopa|bp;可樂定|Clonidine|bp;"+
+"二甲雙胍（美福明、庫魯化）|Metformin Glucophage|glu;格列美脲|Glimepiride|glu;格列齊特|Gliclazide|glu;格列本脲|Glibenclamide|glu;格列吡嗪|Glipizide|glu;西他列汀（佳糖維）|Sitagliptin Januvia|glu;維格列汀|Vildagliptin|glu;利拿利汀|Linagliptin|glu;沙格列汀|Saxagliptin|glu;恩格列淨（恩排糖）|Empagliflozin Jardiance|glu;達格列淨（福適佳）|Dapagliflozin Forxiga|glu;卡格列淨|Canagliflozin|glu;吡格列酮|Pioglitazone|glu;阿卡波糖|Acarbose|glu;胰島素|Insulin|glu;利拉魯肽|Liraglutide|glu;司美格魯肽|Semaglutide|glu;度拉糖肽|Dulaglutide|glu;"+
+"他克莫司|Tacrolimus|imm;環孢素|Cyclosporine Ciclosporin|imm;黴酚酸|Mycophenolate|imm;硫唑嘌呤|Azathioprine|imm;甲氨蝶呤|Methotrexate|imm;潑尼松龍|Prednisolone|imm;潑尼松|Prednisone|imm;地塞米松|Dexamethasone|imm;甲基潑尼松龍|Methylprednisolone|imm;氫化可體松|Hydrocortisone|imm;西羅莫司|Sirolimus|imm;依維莫司|Everolimus|imm;托法替尼|Tofacitinib|imm;"+
+"呋塞米（來適泄）|Furosemide Lasix|diu;氫氯噻嗪|Hydrochlorothiazide|diu;吲達帕胺|Indapamide|diu;螺內酯（安體舒通）|Spironolactone|diu;托拉塞米|Torsemide|diu;氯噻酮|Chlorthalidone|diu;阿米洛利|Amiloride|diu;布美他尼|Bumetanide|diu").split(";").filter(Boolean).map(function(l){var p=l.split("|");return {n:p[0],e:p[1],c:p[2].split("+"),s:(p[0]+" "+p[1]).toLowerCase()}});
+function dsearch(){var q=$("dq").value.trim().toLowerCase(),o=$("dr");if(!q){o.innerHTML="";return}var res=[];BI.forEach(function(b){if(b.s.indexOf(q)>-1)res.push({n:b.n,e:b.e,i:b.e,c:b.c,t:"內建"})});for(var i=0;i<DB.length&&res.length<10;i++)if(DB[i].s.indexOf(q)>-1)res.push({n:DB[i].n||DB[i].e,e:DB[i].e,i:DB[i].i,c:null,t:"衛福部"});window.RES=res.slice(0,10);o.innerHTML=RES.length?RES.map(function(d,i){return '<button class="opt" style="font-size:13.5px" onclick="addDrug('+i+')"><b>'+esc(d.n)+'</b> <span class="tag">'+d.t+'</span><br><span class="sub">'+esc(d.e)+(d.t=="衛福部"?'｜'+esc(d.i).slice(0,50):'')+'</span></button>'}).join(""):'<p class="sub">查無資料，可改用下方勾選，或匯入完整資料集</p>'}
+function addDrug(i){var d=RES[i];S.drugs.push({n:d.n,i:d.i,c:d.c||cats(d.e+" "+d.i)});$("dl").innerHTML=dlist();$("dr").innerHTML="";$("dq").value=""}
+KW.nsaid=["ibuprofen","naproxen","diclofenac","celecoxib","etoricoxib","mefenamic","ketorolac","indomethacin","meloxicam","ketoprofen","loxoprofen","piroxicam","flurbiprofen","etodolac","nabumetone"];KW.apap=["acetaminophen","paracetamol"];KW.opi=["tramadol","codeine","morphine","oxycodone","fentanyl","buprenorphine"];
+("布洛芬|Ibuprofen|nsaid;萘普生|Naproxen|nsaid;雙氯芬酸（扶他林）|Diclofenac Voltaren|nsaid;塞來昔布（希樂葆）|Celecoxib Celebrex|nsaid;依託考昔|Etoricoxib|nsaid;甲芬那酸|Mefenamic acid|nsaid;酮咯酸|Ketorolac|nsaid;吲哚美辛|Indomethacin|nsaid;美洛昔康|Meloxicam|nsaid;酮洛芬|Ketoprofen|nsaid;洛索洛芬|Loxoprofen|nsaid;吡羅昔康|Piroxicam|nsaid;乙醯胺酚（普拿疼、撲熱息痛）|Acetaminophen Paracetamol Panadol|apap;曲馬多|Tramadol Tramal|opi;可待因|Codeine|opi;嗎啡|Morphine|opi;羥考酮|Oxycodone|opi;吩坦尼|Fentanyl|opi").split(";").forEach(function(l){var p=l.split("|");BI.push({n:p[0],e:p[1],c:p[2].split("+"),s:(p[0]+" "+p[1]).toLowerCase()})});
+var CI={
+anti:[["活動性出血（消化道潰瘍出血、顱內出血等）","對藥物成分過敏","嚴重肝、腎功能不全（依藥物而定）"],["手術、拔牙前須告知醫師","避免自行併用消炎止痛藥與活血中藥（丹參、當歸、紅花、銀杏）","出現黑便、血尿、牙齦流血不止須就醫"]],
+bp:[["ACEI／ARB 類：懷孕禁用、血管性水腫病史、雙側腎動脈狹窄","β阻斷劑：氣喘、嚴重心跳過慢、二三度房室傳導阻斷禁用","地爾硫卓／維拉帕米：嚴重心跳過慢、心功能不全禁用"],["避免大量葡萄柚（部分鈣通道阻斷劑）","甘草可能升血壓、低血鉀","起身動作放慢，避免使用含鉀代鹽"]],
+glu:[["對成分過敏、酮酸中毒","二甲雙胍：嚴重腎功能不全、急性酸中毒；顯影劑檢查前後須停藥","磺醯脲類：嚴重肝腎衰竭慢用，低血糖風險高"],["SGLT2類易脫水、泌尿生殖道感染","空腹飲酒、過量運動易低血糖","人參、苦瓜等可能再降血糖，須監測"]],
+imm:[["活動性嚴重感染","對成分過敏","懷孕：甲氨蝶呤、黴酚酸等禁用"],["避免活疫苗","增強免疫的中藥（黃耆、靈芝、紫錐菊）勿自行服用","他克莫司／環孢素避免葡萄柚","長期類固醇注意血糖、血壓、骨質，勿自行突然停藥"]],
+diu:[["無尿、嚴重脫水或電解質失衡","磺胺類過敏（呋塞米、氫氯噻嗪）","螺內酯／阿米洛利：高血鉀、嚴重腎功能不全禁用"],["避免甘草（加重低血鉀）","與消炎止痛藥併用傷腎","保鉀利尿劑要限制高鉀食物"]],
+nsaid:[["活動性消化性潰瘍／出血","對 NSAIDs／阿斯匹靈過敏或曾誘發氣喘","嚴重心衰、腎衰竭","懷孕第三孕期避免；冠狀動脈搭橋術前後禁用（COX-2類）"],["飯後服用減輕胃部刺激","避免與抗凝血藥、其他 NSAIDs 併用","高血壓、心臟病、腎病慎用","避免活血中藥"]],
+apap:[["嚴重肝功能不全","對成分過敏"],["每日總量不可超過仿單／醫師指示","多種感冒藥可能含相同成分，避免重複","飲酒、肝病者慎用"]],
+opi:[["急性呼吸抑制、麻痺性腸阻塞","對成分過敏"],["與酒精、鎮靜安眠藥併用有呼吸抑制風險","嗜睡，不宜駕駛","曲馬多與抗憂鬱藥併用有血清素症候群、癲癇風險","有依賴風險，勿自行加量"]]};
+var CD=[[/warfarin|華法林/i,"華法林：懷孕禁用；維生素K（深綠色蔬菜）須穩定攝取，避免攝取量劇烈變動"],[/aspirin|阿斯匹靈/i,"阿斯匹靈：兒童病毒感染時避免（雷氏症候群）"],[/metformin|二甲雙胍/i,"二甲雙胍：打顯影劑、手術前後、嚴重感染脫水時須跟醫師確認是否暫停"],[/sartan|pril\b|沙坦|普利/i,"ARB／ACEI：懷孕或計畫懷孕請立即告知醫師，可能引起乾咳與高血鉀"],[/celecoxib|塞來昔布/i,"塞來昔布：磺胺類過敏者禁用"]];
+function ciOf(d){var h="";(d.c||[]).forEach(function(c){var x=CI[c];if(!x)return;h+='<div class="sec">'+MEDN[c]+'</div><div class="sec" style="color:var(--bad)">🚫 禁忌症</div><ul style="padding-left:18px;font-size:12.5px">'+x[0].map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul><div class="sec">⚠ 注意事項（含飲食／中藥）</div><ul style="padding-left:18px;font-size:12.5px">'+x[1].map(function(t){return '<li>'+t+'</li>'}).join("")+'</ul>'});CD.forEach(function(r){if(r[0].test(d.n+" "+(d.i||"")))h+='<p style="font-size:12.5px;margin-top:6px">📌 '+r[1]+'</p>'});return h||'<p class="sub">未收錄此藥的禁忌資料，請查藥品仿單或詢問藥師。</p>'}
+function dlist(){if(!S.drugs.length)return '<p class="sub">尚未加入</p>';return S.drugs.map(function(d,i){return '<details '+(i==S.drugs.length-1&&window.NEWD?"open":"")+' style="padding:8px 0;border-bottom:1px solid var(--bdr)"><summary><b>'+esc(d.n)+'</b> '+(d.c.length?d.c.map(function(c){return '<span class="tag w">'+MEDN[c]+'</span>'}).join(""):'<span class="tag">未歸類</span>')+' <a onclick="delDrug('+i+')" style="float:right;color:var(--bad)">移除</a></summary>'+ciOf(d)+'<p class="sub" style="margin-top:8px">以上為一般性參考整理，非官方仿單，實際以藥品仿單與藥師說明為準。</p></details>'}).join("")}
+var _ds=dsearch;dsearch=function(){_ds();var o=$("dr");if(!window.RES)return;RES.forEach(function(d,i){var c=d.c||cats(d.e+" "+d.i),x=c[0]&&CI[c[0]];if(x&&o.children[i])o.children[i].insertAdjacentHTML("beforeend",'<br><span class="tag no">禁忌：'+x[0][0].slice(0,30)+'…</span>')})};
+var _ad=addDrug;addDrug=function(i){window.NEWD=1;_ad(i);var l=$("dl");l.innerHTML=dlist();if(l.scrollIntoView)l.scrollIntoView({behavior:"smooth",block:"center"})};
+var IMG=null,SC=[];
+function photoCard(){return '<div class="card"><h3>📷 拍照辨識藥物</h3><p class="sub">拍下藥袋、藥盒或藥瓶的標籤（文字清楚最準）。照片會傳給 Claude 辨識，首次使用會先詢問您是否同意；不建議只靠藥丸外觀辨識。</p><input type="file" accept="image/*" onchange="pickImg(this)" style="margin-top:8px;width:100%"><img id="pv" alt="預覽" style="display:none;width:100%;border-radius:12px;margin-top:8px"><button class="btn" id="pb" style="display:none" onclick="scan()">開始辨識</button><div id="po"></div></div>'}
+function pickImg(el){var f=el.files[0];if(!f)return;createImageBitmap(f).then(function(b){var k=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);c.toBlob(function(bl){IMG=bl;var p=$("pv");p.src=URL.createObjectURL(bl);p.style.display="block";$("pb").style.display="block";$("po").innerHTML=""},"image/jpeg",.85)}).catch(function(){$("po").innerHTML='<p class="sub">無法讀取這張圖片</p>'})}
+async function scan(){var o=$("po");if(!IMG)return;var sample=null;try{sample=await claude.use("sample")}catch(e){}if(!sample){o.innerHTML='<p class="sub">目前的開啟環境不支援照片辨識，請在 Claude 中開啟本頁，或改用下方搜尋。</p>';return}try{var lm=await sample.limits();if(!lm||!lm.images){o.innerHTML='<p class="sub">此環境未開放圖片辨識</p>';return}}catch(e){}
+$("pb").disabled=true;o.innerHTML='<p class="sub">辨識中……（約 10～30 秒）</p>';
+var P='你是藥學助理。請閱讀這張藥袋／藥盒／藥瓶照片，只根據照片上可見的文字（藥名、成分、含量）辨識藥物。不要僅憑藥丸外觀、顏色或形狀下結論；無法確認時 confidence 填 low 並說明。只回覆 JSON，格式：{"readable":true,"drugs":[{"name_zh":"","name_en":"","ingredient_en":"","strength":"","confidence":"high|medium|low","evidence":"照片上看到的依據"}],"note":""}。不要任何其他文字。';
+try{var r=await sample.json(P,{images:[IMG],cache:false});SC=(r&&r.drugs)||[];o.innerHTML=(SC.length?SC.map(function(d,i){return '<div style="padding:10px 0;border-bottom:1px solid var(--bdr)"><b>'+esc(d.name_zh||d.name_en||"未知")+'</b> <span class="tag '+(d.confidence=="high"?"":"w")+'">把握度：'+esc(d.confidence||"low")+'</span><br><span class="sub">'+esc(d.name_en||"")+" "+esc(d.ingredient_en||"")+" "+esc(d.strength||"")+'<br>依據：'+esc(d.evidence||"")+'</span><button class="btn ghost" onclick="addScan('+i+')">加入用藥清單</button></div>'}).join(""):'<p class="sub">辨識不到藥名，請拍清楚標籤文字。</p>')+(r&&r.note?'<p class="sub" style="margin-top:8px">'+esc(r.note)+'</p>':"")+'<div class="disc" style="margin-top:10px">辨識結果可能有誤，請加入前與藥袋核對，有疑問請問藥師。</div>'}catch(e){o.innerHTML='<p class="sub">'+(e&&e.code=="not_granted"?"您尚未同意使用 Claude 辨識，可改用搜尋或勾選。":e&&e.code=="rate_limited"?"請求太頻繁，請稍後再試。":"辨識失敗，請重拍一張更清楚的照片。")+'</p>'}
+$("pb").disabled=false}
+function addScan(i){var d=SC[i],ing=(d.ingredient_en||d.name_en||"").toLowerCase(),m=ing&&BI.filter(function(b){return b.s.indexOf(ing)>-1})[0];S.drugs.push({n:d.name_zh||d.name_en||"未知藥品",i:(d.ingredient_en||"")+" "+(d.name_en||""),c:m?m.c:cats((d.ingredient_en||"")+" "+(d.name_en||""))});window.NEWD=1;$("dl").innerHTML=dlist();$("dl").scrollIntoView({behavior:"smooth",block:"center"})}
+var _rec=rec;rec=function(){_rec();$("v").insertAdjacentHTML("beforeend",'<button class="btn ghost" onclick="allRec()">查看全部 '+R.length+' 道藥膳</button>')};
+function allRec(){var done=S.ans.length>=Q.length,m=done?main():[],am=allMeds(),f=flags();$("v").innerHTML=head("全部藥膳","共 "+R.length+" 道"+(done?"，標示是否適合您":""))+(done?"":'<div class="disc">尚未完成體質問卷，以下列出全部藥膳；完成問卷後會標示是否適合您。<a onclick="go(1)" style="color:var(--pri);font-weight:700"> 前往問卷 ›</a></div>')+R.map(function(r){var fit=r.fit.some(function(t){return m.indexOf(t)>-1}),av=r.avoid.some(function(t){return m.indexOf(t)>-1}),dm=r.dm.filter(function(d){return am.indexOf(d)>-1}),w=r.hl.filter(function(k){return f[k]});var st=dm.length?'<span class="tag no">🛡 與您的用藥衝突</span>':!done?'<span class="tag">完成問卷後顯示適合度</span>':av?'<span class="tag no">不適合您的體質</span>':fit?'<span class="tag">✅ 適合您</span>':'<span class="tag w">非您的體質（僅供參考）</span>';return '<div class="card rcp"><h4>🍲 '+r.n+'</h4><div class="ing">'+r.e+'</div>'+st+(w.length?'<span class="tag w">⚠ 體檢需注意</span>':'')+'<div class="sec">適合體質</div>'+r.fit.map(function(t){return '<span class="tag">'+TYPES[t]+'</span>'}).join("")+'<div class="sec">不適合體質</div>'+r.avoid.map(function(t){return '<span class="tag no">'+TYPES[t]+'</span>'}).join("")+'<div class="sec">食用注意事項</div><p class="sub" style="font-size:13px">'+r.note+'</p></div>'}).join("")+'<button class="btn" onclick="go(4)">返回推薦</button>';$("v").scrollTop=0}
+var _ds2=dsearch;dsearch=function(){_ds2();var q=$("dq").value.trim();if(q)$("dr").insertAdjacentHTML("beforeend",'<button class="btn ghost" onclick="addManual()">找不到？手動加入「'+esc(q)+'」</button>')};
+function addManual(){var q=$("dq").value.trim();if(!q)return;S.drugs.push({n:q,i:"",c:[]});window.NEWD=1;$("dl").innerHTML=dlist();$("dr").innerHTML="";$("dq").value=""}
+function impDB(el){var f=el.files[0];if(!f)return;$("dbs").textContent="讀取中…（檔案較大，請稍候）";var r=new FileReader();r.onerror=function(){$("dbs").textContent="檔案讀取失敗"};r.onload=function(){setTimeout(function(){var t=r.result,rows=[];try{if(/\.json$/i.test(f.name)||t.charAt(0)=="["||t.charAt(0)=="{"){var j=JSON.parse(t);var a=Array.isArray(j)?j:(j.data||j.records||[]);a.forEach(function(o){rows.push({n:o["中文品名"],e:o["英文品名"],i:o["主成分略述"],d:o["適應症"],k:o["藥品類別"],z:o["註銷狀態"]})})}else{var c=csv(t),h=c[0]||[],ix=function(k){return h.indexOf(k)},a1=ix("中文品名");if(a1<0){$("dbs").textContent="找不到「中文品名」欄位，請確認是藥品許可證資料集";return}var b1=ix("英文品名"),c1=ix("主成分略述"),d1=ix("適應症"),k1=ix("藥品類別"),z1=ix("註銷狀態");for(var q=1;q<c.length;q++){var x=c[q];rows.push({n:x[a1],e:b1>-1?x[b1]:"",i:c1>-1?x[c1]:"",d:d1>-1?x[d1]:"",k:k1>-1?x[k1]:"",z:z1>-1?x[z1]:""})}}}catch(e){$("dbs").textContent="檔案格式無法解析";return}
+DB=rows.filter(function(x){return (x.n||x.e)&&x.k!="製劑原料"&&!(x.z&&x.z.indexOf("註銷")>-1&&x.z.indexOf("未")<0)}).map(function(x){var ing=(x.i||"").replace(/;;/g,"、"),ind=x.d||"";return {n:x.n||x.e,e:x.e||"",i:(ing||x.e||"")+(ind?"｜"+ind:""),s:((x.n||"")+" "+(x.e||"")+" "+ing+" "+ind).toLowerCase()}});$("dbs").textContent="已載入 "+DB.length+" 筆藥品資料（已排除原料藥與已註銷）。現在可在下方搜尋。"},30)};r.readAsText(f)}
+var WHY={"黃耆黨參燉雞湯":["益氣健脾、補養元氣","astra"],"當歸生薑羊肉湯":["溫中散寒、補血暖身","warm"],"桂圓紅棗枸杞茶":["補益心脾、養血安神","rich"],"銀耳百合蓮子湯":["滋陰潤肺、生津潤燥","moist"],"山藥薏仁健脾粥":["健脾利濕、補益脾胃","dry"],"冬瓜荷葉薏仁茶":["清熱利水、化濕消脂","cool"],"丹參山楂活血飲":["活血化瘀、促進氣血運行","blood"],"佛手薄荷疏肝茶":["疏肝理氣、舒緩胸悶脹氣","qisan"],"玉竹麥冬老鴨湯":["滋陰生津、潤燥清熱","moist"],"山藥紅棗固表粥":["平補脾胃、固護正氣","rich"],"綠豆薏仁清熱湯":["清熱利濕、解暑","cool"],"枸杞菊花明目茶":["清肝明目、滋養肝腎","cool"],"紅棗生薑暖身茶":["溫中散寒、暖胃","warm"],"黑芝麻核桃糊":["滋養精血、潤燥","nut"],"陳皮山楂消脂茶":["消食化積、化濕降濁","blood"],"蓮子百合安神湯":["養心安神、滋陰","rich"],"薏仁赤小豆粥":["利水滲濕、健脾","dry"],"黑豆紅棗補腎湯":["補腎益精、滋養氣血","warm"],"桑葉菊花清熱茶":["疏風清熱、清肝","cool"],"陳皮紫蘇理氣茶":["理氣和中、化痰","qisan"],"山藥枸杞燉排骨":["平補氣陰、滋養脾腎","rich"],"烏梅酸梅生津飲":["生津止渴、斂陰","sour"],"黃耆紅棗茶":["補氣固表","astra"],"紅棗黃耆白朮粥":["益氣健脾、固表","astra"]};
+var FITW={qi:"氣虛質容易疲倦、氣短、脾胃功能偏弱",yang:"陽虛質怕冷、手腳冰涼",yin:"陰虛質口乾、燥熱、津液不足",tan:"痰濕質體內水濕痰濁偏多",shi:"濕熱質濕與熱互結、面油長痘",yu:"血瘀質氣血運行不暢",qy:"氣鬱質情緒鬱悶、氣機不暢",te:"特稟質屬過敏體質、對外界刺激較敏感",ph:"平和質體質均衡，適合日常保養"};
+var AVR={warm:{yin:"此方性偏溫熱，陰虛者本就津液不足、內熱偏盛，容易加重口乾、燥熱",shi:"溫補容易助濕生熱，濕熱質可能更容易長痘、口苦、身體沉重",tan:"溫膩之品會增加脾胃負擔，容易助濕生痰"},astra:{yin:"此方偏溫補，陰虛者容易傷津、加重燥熱",shi:"溫補會助長濕熱，濕熱質者容易更悶熱、長痘",te:"官方對黃耆的標示是「過敏體質者慎用」，特稟質屬過敏體質，所以不建議"},cool:{yang:"此方性偏寒涼，陽虛者本就陽氣不足，寒涼更容易傷陽、引起腹瀉怕冷",qi:"寒涼容易損傷脾胃之氣，氣虛者可能更疲倦、腹瀉"},moist:{yang:"此方滋潤偏涼，陽虛怕冷者容易覺得不適、腹瀉",tan:"滋潤偏膩，痰濕質者容易加重胸悶、痰多",shi:"滋陰之品偏膩，容易助濕"},rich:{tan:"甜潤滋膩之品容易妨礙脾胃運化，助濕生痰",shi:"甜膩容易助長濕熱",qy:"甜膩壅滯，氣鬱質容易覺得脹氣胸悶"},blood:{qi:"活血類的食材容易耗氣，氣虛者本就體力不足",te:"特稟質對藥性較敏感，活血藥材宜謹慎"},sour:{yang:"酸涼收斂，陽虛怕冷者可能不適",qy:"酸性收斂，氣鬱質氣機本就不暢，可能更悶"},nut:{tan:"堅果與芝麻滋膩、熱量高，容易助濕生痰",shi:"滋膩高熱量容易助長濕熱",te:"堅果是常見的食物過敏原"},qisan:{yin:"辛散理氣的食材容易耗傷津液，陰虛口乾者宜減量"},dry:{yin:"滲利水濕的食材容易耗津，陰虛口乾、便秘者宜減量"}};
+R.forEach(function(r){var w=WHY[r.n];if(!w)return;var f=r.fit.map(function(t){return "• "+FITW[t]+"，此方"+w[0]+"。"}).join("<br>");var a=r.avoid.map(function(t){return "• "+TYPES[t]+"："+((AVR[w[1]]||{})[t]||"此方的性味方向與此體質不合，可能使原本的不適加重")}).join("<br>");r.note="<b>為什麼適合</b><br>"+f+"<br><b>為什麼不適合</b><br>"+(a||"• 一般體質皆可，但仍須留意下方注意事項")+"<br>（依中醫性味理論整理，非官方資料）<br>"+r.note});
+function enter(){var s=$("splash");s.classList.add("out");setTimeout(function(){s.style.display="none"},520)}
+</script></body></html>
